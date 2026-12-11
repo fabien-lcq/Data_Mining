@@ -523,4 +523,26 @@ testclass target;
 var V1-V34;
 run;
 
+/*-----------------------------------------------------------------------------------*/
+/* Importation du dataset du problème 4 */
+filename csvfile  temp;
+
+proc http
+    url="https://raw.githubusercontent.com/fabien-lcq/Data_Mining/main/nutrimouse_gene_lipid.csv"
+    method="GET"
+    out=csvfile ;
+run;
+
+proc import
+    datafile=csvfile 
+    out=work.nutrimouse
+    dbms=csv
+    replace;
+    delimiter=",";
+    guessingrows=max;
+run;
+
+proc contents data=work.nutrimouse ;
+run;
+
 
