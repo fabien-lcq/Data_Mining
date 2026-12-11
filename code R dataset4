@@ -1,0 +1,25 @@
+# load whitening library
+install.packages("whitening")
+library("whitening")
+
+# load nutrimouse data set
+data(nutrimouse)
+
+dim(nutrimouse$gene)
+dim(nutrimouse$lipid)
+
+
+getwd()
+
+colnames(nutrimouse$lipid)
+
+gene_sub <- nutrimouse$gene[, 31:45]
+lipid_sub <- nutrimouse$lipid[, 1:10]
+
+nutrimouse_sub <- cbind(gene_sub, lipid_sub)
+
+dim(nutrimouse_sub)
+
+write.csv(nutrimouse_sub,
+          "nutrimouse_gene_lipid.csv",
+          row.names = FALSE)
